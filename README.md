@@ -1,48 +1,49 @@
 # pptx-exec-slide-skill
 
-Skills to prepare and review exec-ready PowerPoint decks.
+Two Claude skills for internal executive **pre-reads** — the dense, self-contained decks a senior audience reads alone, on a screen, shortly before the meeting, with nobody narrating.
 
-Two Claude skills covering the two halves of the job: getting the argument right *before* slides are built, and pressure-testing a deck *after* it is.
+They cover the two halves of the job: getting the argument right before slides exist, and challenging a deck before the room does.
 
 ## Skills
 
 | Skill | Use it when |
 |---|---|
-| [`exec-slide-planning`](skills/exec-slide-planning/SKILL.md) | Someone is preparing a deck, board update, steerco readout, or QBR — or hands over raw material and says "turn this into slides". Produces a storyline and a slide-by-slide outline with action titles, before anything is built. |
-| [`exec-slide-review`](skills/exec-slide-review/SKILL.md) | A deck exists and needs a critique, sanity check, or red-team before it reaches leadership. Extracts the deck, runs deck- and slide-level checks, returns prioritized fixes with rewritten titles. |
+| [`planning-exec-presentations`](skills/planning-exec-presentations/SKILL.md) | You need a deck for an exec committee, steering committee, board or sponsor update, QBR, business case, or post-mortem — or two new slides inside an existing deck. It interviews you, pushes back on vague answers, sets the governing thought, and returns a storyline plus a slide-by-slide draft. |
+| [`reviewing-exec-presentations`](skills/reviewing-exec-presentations/SKILL.md) | A deck exists and needs challenging — "poke holes in this", "is this ready for the steering committee", "what will my SVP ask", "cut this from 20 slides to 6". Runs thirteen checks, ranks findings by what happens in the room, and predicts the questions the deck cannot answer. |
 
-Both work from the same standards, documented in `references/exec-slide-principles.md` inside each skill — answer-first structure, action titles, evidence that matches the claim, density limits, chart choice, and sourcing.
+Not for sales pitches, vendor pitches, or investor pitch decks — their conventions are wrong for an internal room.
+
+Both share a house style: answer first, fewest slides, one idea per slide, headline pairs (a title of six words or fewer plus a takeaway subtitle), nothing unsettled left untagged, no invented numbers, every ask with an owner and a date, money in Canadian dollars.
 
 ## Layout
 
 ```
 skills/
-├── exec-slide-planning/
-│   ├── SKILL.md
-│   └── references/exec-slide-principles.md
-└── exec-slide-review/
-    ├── SKILL.md
-    └── references/exec-slide-principles.md
+├── planning-exec-presentations/SKILL.md
+└── reviewing-exec-presentations/SKILL.md
 ```
 
-Each skill folder is self-contained, so either one can be installed on its own.
+Each skill is a single self-contained `SKILL.md` — no bundled references, scripts, or assets to install alongside it.
 
 ## Installing
 
-Copy either skill folder (or both) into your skills directory:
+Copy either folder (or both) into your skills directory:
 
 ```bash
-cp -r skills/exec-slide-planning ~/.claude/skills/
-cp -r skills/exec-slide-review   ~/.claude/skills/
+cp -r skills/planning-exec-presentations  ~/.claude/skills/
+cp -r skills/reviewing-exec-presentations ~/.claude/skills/
 ```
 
-Claude selects them based on the `description` in each `SKILL.md`, so no explicit invocation is needed.
+Claude selects them from the `description` in each file's frontmatter, so no explicit invocation is needed.
 
-The review skill reads `.pptx` files with [`python-pptx`](https://python-pptx.readthedocs.io/):
+## How they fit together
 
-```bash
-pip install python-pptx
 ```
+planning-exec-presentations  →  reviewing-exec-presentations  →  pptx
+   storyline + slide draft         challenge and fixes            builds the file
+```
+
+Planning stops at the draft on purpose: once slides exist, people edit formatting instead of fixing the argument. Both skills hand off to `pptx` for the build, and the reviewing skill uses `pptx`'s read path (or `pdf-reading`) to extract a deck it has been given. Those two are separate skills and are not included here.
 
 ## License
 
